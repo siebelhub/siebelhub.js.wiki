@@ -10,3 +10,5 @@ You also might want to participate and branch the library to add your own functi
 All the best
 
 @lex
+
+https://github.com/siebelhub/siebelhub.js/wiki/Examples[Go to the Example Page]
