@@ -1,0 +1,17 @@
+# Examples - How to use siebelhub.js library functions
+
+1. Using the SetControlValue function from within a Plug-in Wrapper
+
+    click: function() {
+    //code has been omitted, this is part of a PW that displays a pop-up dialog for editing textareas
+    //this is the click event handler of the dialog's OK button
+    //call focus/blur events of PM
+    //next line shows how to use siebelhub.SetControlValue from within a PW:
+    siebelhub.SetControlValue(that,that.control,$(this).find("#dlg_txtarea").val());
+    //the above line replaces the two commented lines below:
+    //that.OnControlEvent(consts.get("PHYEVENT_CONTROL_FOCUS"), that.control);
+    //that.OnControlEvent(consts.get("PHYEVENT_CONTROL_BLUR"), that.control, $(this).find("#dlg_txtarea").val());
+    //close dialog
+    $(this).dialog("close");
+    };
+
