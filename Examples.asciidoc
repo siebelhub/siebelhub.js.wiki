@@ -1,6 +1,6 @@
 # Examples - How to use siebelhub.js library functions
 
-1. Using the SetControlValue function from within a Plug-in Wrapper
+*1. Using the SetControlValue function from within a Plug-in Wrapper*
 
     click: function() {
     //code has been omitted, this is part of a PW that displays a pop-up dialog for editing textareas
@@ -15,3 +15,14 @@
     $(this).dialog("close");
     };
 
+*2. Using the GetFieldValue function from within a PM*
+
+            function GetAccountData(){
+                //var oRaw = this.Get("GetRawRecordSet");
+                //var index = this.Get("GetSelection");
+                //var opptyId = oRaw[0].Id;
+                //var opptyId = oRaw[index].Id;
+                //using siebelhub.GetFieldValue replaces the 4 lines above:
+                var opptyId = siebelhub.GetFieldValue("Opportunity.Id");
+                //alternatively, pass current PM context
+                opptyId = siebelhub.GetFieldValue("Id", this);
