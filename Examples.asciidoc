@@ -26,3 +26,25 @@
                 var opptyId = siebelhub.GetFieldValue("Opportunity.Id");
                 //alternatively, pass current PM context
                 opptyId = siebelhub.GetFieldValue("Id", this);
+
+*2. Using the DataRetriever function from within a PM*
+Original PM invokes Workflow Process Manager (custom WF Process) to get Account data for a given Opportunity
+With siebelhub.js, the DataRetriever (which calls a custom server-side BS) can make this job simpler
+
+            var oAccountData = {};
+
+                //a workflow is nice but we could use the DataRetriever...
+                var AccountId = siebelhub.DataRetriever("Opportunity","Opportunity","[Id]='" + opptyId + "'","",{"Account Id":""}).GetChild(0).GetProperty("Account Id");
+
+                //var oSvc = SiebelApp.S_App.GetService("Workflow Process Manager");
+                //var inPS = SiebelApp.S_App.NewPropertySet();
+                //inPS.SetProperty("ProcessName","OUIBOOK Get Oppty Account Master WF");
+                //inPS.SetProperty("RowId",opptyId);
+                //var outPS = oSvc.InvokeMethod("RunProcess", inPS);
+                //retrieve data from outPS
+                //oAccountData.URL = outPS.GetChild(0).GetProperty("D_URL");
+                var temp = siebelhub.DataRetriever("Account","Account","[Id]='" + AccountId + "'","",{"Full Address":"","Location":"","Home Page":""});
+                oAccountData.URL = temp.GetChild(0).GetProperty("Home Page");
+                oAccountData.FullAddress = temp.GetChild(0).GetProperty("Full Address");
+                oAccountData.Location = temp.GetChild(0).GetProperty("Location");
+                this.SetProperty("C_AccountData",oAccountData);
